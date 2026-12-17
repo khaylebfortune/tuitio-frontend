@@ -26,8 +26,8 @@ export default async function Institutions() {
         <EmptyState
           icon="🏫"
           title="No institutions registered yet"
-          description="Registration is permissionless. Any school can register its payout address, then ask the registry admin to verify it before it can receive grants."
-          actions={[{ href: "/institution", label: "Register an institution" }]}
+          description="Schools register a payout address on the registry contract, then the registry admin verifies them before they can receive grants. Registered schools are listed here."
+          actions={[{ href: "/institution", label: "Check your wallet's status" }]}
         />
       ) : (
         <div className="space-y-3">
