@@ -4,6 +4,7 @@ import { GrantRow } from "@/components/GrantRow";
 import { ActivityFeed } from "@/components/ActivityFeed";
 import { SettlementQueue } from "@/components/SettlementQueue";
 import { EmptyState } from "@/components/EmptyState";
+import { SponsorSettlementAlert } from "@/components/SponsorSettlementAlert";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +22,8 @@ export default async function Dashboard() {
 
   return (
     <div className="space-y-10">
+      <SponsorSettlementAlert />
+
       <section>
         <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
         <p className="mt-2 max-w-2xl text-sm text-neutral-400">
