@@ -1,7 +1,7 @@
 import { api } from "@/lib/api";
 import { StatCard } from "@/components/StatCard";
 import { GrantRow } from "@/components/GrantRow";
-import { ActivityFeed } from "@/components/ActivityFeed";
+import { LiveActivityFeed } from "@/components/LiveActivityFeed";
 import { SettlementQueue } from "@/components/SettlementQueue";
 import { EmptyState } from "@/components/EmptyState";
 import { SponsorSettlementAlert } from "@/components/SponsorSettlementAlert";
@@ -68,7 +68,7 @@ export default async function Dashboard() {
       <section className="space-y-3">
         <h2 className="text-lg font-medium">Recent activity</h2>
         <div className="rounded-lg border border-neutral-800 bg-neutral-900/50 px-4">
-          <ActivityFeed activity={activity} />
+          <LiveActivityFeed initialActivity={activity} />
         </div>
       </section>
     </div>
