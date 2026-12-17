@@ -1,5 +1,6 @@
 import { api } from "@/lib/api";
 import { shortAddress } from "@/lib/format";
+import { EmptyState } from "@/components/EmptyState";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +23,12 @@ export default async function Institutions() {
         </p>
       </div>
       {institutions.length === 0 ? (
-        <p className="text-sm text-neutral-400">No institutions registered yet.</p>
+        <EmptyState
+          icon="🏫"
+          title="No institutions registered yet"
+          description="Registration is permissionless. Any school can register its payout address, then ask the registry admin to verify it before it can receive grants."
+          actions={[{ href: "/institution", label: "Register an institution" }]}
+        />
       ) : (
         <div className="space-y-3">
           {institutions.map((i) => (

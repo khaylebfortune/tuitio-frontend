@@ -3,6 +3,7 @@ import { StatCard } from "@/components/StatCard";
 import { GrantRow } from "@/components/GrantRow";
 import { ActivityFeed } from "@/components/ActivityFeed";
 import { SettlementQueue } from "@/components/SettlementQueue";
+import { EmptyState } from "@/components/EmptyState";
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +44,15 @@ export default async function Dashboard() {
       <section className="space-y-3">
         <h2 className="text-lg font-medium">Grants</h2>
         {grants.length === 0 ? (
-          <p className="text-sm text-neutral-400">No grants indexed yet.</p>
+          <EmptyState
+            icon="🎓"
+            title="No grants indexed yet"
+            description="Once a sponsor funds a student's tuition into escrow it appears here. Be the first to open one."
+            actions={[
+              { href: "/sponsor", label: "Fund a grant" },
+              { href: "/institutions", label: "Browse institutions", variant: "secondary" },
+            ]}
+          />
         ) : (
           <div className="space-y-3">
             {grants.map((g) => (
